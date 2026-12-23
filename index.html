@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz natal do Ivanildo</title>
+<meta name="claude:search" content="Cartão de Natal em 3D realista. Ivanildo aparece vestido de Papai Noel em um trenó puxado por renas, voando à noite sobre uma floresta com neve, na frente da lua. Dá para ligar a música, dar a volta na lua e abrir presentes com fotos.">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Figtree:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--luz:#fff3dc;--noite:#0a1526;--ouro:#e9b765}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{overflow:hidden;background:linear-gradient(#071226,#1b3a63 55%,#8b7f8f);color:var(--luz);font:600 15px/1.4 Figtree,system-ui,sans-serif;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;opacity:0;transition:opacity 1.4s}.pronto canvas{opacity:1}canvas:active{cursor:grabbing}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:48px;padding:0 18px}
+button:focus-visible{outline:2px solid var(--ouro);outline-offset:-4px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+h1{position:fixed;z-index:2;inset:max(2.4vh,14px) 0 auto;margin:0;padding:0 12px;text-align:center;font:400 clamp(20px,2.7vw,32px)/1.1 "Berkshire Swash",Georgia,serif;pointer-events:none;text-shadow:0 1px 12px #050c1a99}
+h1 b{display:block;font-weight:400;font-size:clamp(56px,min(17vw,14vh),124px);line-height:.98;text-shadow:0 2px 1px #6b3a1a66,0 0 34px #ffcf8a66,0 4px 24px #050c1a80}
+#carga{position:fixed;z-index:2;inset:auto 0 46%;text-align:center;transition:opacity .6s;pointer-events:none}.pronto #carga{opacity:0}
+#carga i{display:block;width:180px;height:2px;margin:12px auto;background:#ffffff2e}#carga i::after{content:"";display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--ouro)}
+#plano{display:none;position:fixed;inset:0;margin:auto;height:45vh}.semgl #plano{display:block}.semgl #carga{display:none}
+</style>
+<h1>Ivanildo te deseja um <b>feliz natal!</b></h1>
+<div id="carga" role="status">Preparando o trenó<i></i></div>
+<img id="plano" src="ivanildo.png" alt="Ivanildo sorrindo de óculos escuros">
+
+<style>
+nav{position:fixed;z-index:3;left:50%;bottom:max(2.4vh,14px);transform:translateX(-50%);display:flex;width:max-content;max-width:calc(100vw - 24px);background:#0a1526b8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:10px;box-shadow:inset 0 0 0 1px #fff3dc26,0 12px 40px #03081566}
+nav>*+*{border-left:1px solid #fff3dc1f}
+nav button{transition:background .2s,color .2s}nav button:hover{background:#fff3dc14}
+#tocador{display:flex}#som{width:236px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tocando #som{color:var(--ouro)}
+#antes,#depois{width:48px;padding:0;display:grid;place-items:center}nav svg{width:18px;fill:currentColor}
+@media(max-width:720px){nav{flex-wrap:wrap;width:min(400px,calc(100vw - 24px))}#tocador{width:100%}#som{flex:1;width:auto}nav>button{flex:1;border-top:1px solid #fff3dc1f;white-space:nowrap}#volta{border-left:0}}
+#aviso{position:fixed;z-index:3;left:12px;right:12px;bottom:130px;text-align:center;pointer-events:none}
+dialog{border:0;padding:14px 14px 6px;background:#fbf7ee;color:#22252c;border-radius:2px;box-shadow:0 30px 90px #000c;text-align:center;max-width:min(84vw,390px);transform:rotate(-2.2deg)}
+dialog[open]{animation:abre .7s cubic-bezier(.2,1.1,.3,1)}@keyframes abre{from{transform:translateY(60px) rotate(9deg) scale(.7);opacity:0}}
+dialog::backdrop{background:#050c1ab3}
+dialog img{display:block;width:100%;max-height:58vh;object-fit:cover}
+dialog p{margin:14px 0 0;font:400 23px/1.2 "Berkshire Swash",Georgia,serif}
+</style>
+<div id="aviso" role="status"></div>
+<nav aria-label="Controles">
+<div id="tocador" role="group" aria-label="Música"><button id="antes" aria-label="Música anterior"><svg viewBox="0 0 24 24"><path d="M19 5v14l-10-7zM5 5h2v14H5z"/></svg></button><button id="som">Ligar a música</button><button id="depois" aria-label="Próxima música"><svg viewBox="0 0 24 24"><path d="M5 5v14l10-7zM17 5h2v14h-2z"/></svg></button></div>
+<button id="volta">Dar a volta na lua</button>
+<button id="presente">Abrir presente</button>
+</nav>
+<dialog id="polaroid"><img id="foto" alt=""><p id="legenda"></p><button id="fecha">Fechar</button></dialog>
+
+<script>
+const palco={festa(){},voar(){}};
+</script>
+<script src="musica.js"></script>
+<script>
+{
+const fotos=[['foto-noel.jpg','Ivanildo e o colega de trabalho','Ivanildo de braços cruzados ao lado de um boneco de Papai Noel com saxofone'],['foto-bolinhas.jpg','Direto da piscina de bolinhas!','Ivanildo sorrindo em um brinquedo com piscina de bolinhas']];
+let qual=0;
+$('presente').onclick=()=>{const[s,l,a]=fotos[qual++%fotos.length];$('foto').src=s;$('foto').alt=a;$('legenda').textContent=l;$('polaroid').showModal();palco.festa()};
+$('fecha').onclick=()=>$('polaroid').close();
+$('polaroid').onclick=e=>{if(e.target===$('polaroid'))$('polaroid').close()};
+$('volta').onclick=()=>palco.voar();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="cena.js"></script>
+</body></html>
